@@ -1,8 +1,12 @@
-![BASMA Genesis — a mechanical core with eight ridged plates opening around a molten center](docs/genesis.png)
+[![BASMA Genesis — a mechanical core with eight ridged plates opening around a molten center](docs/genesis.png)](https://mussab963.github.io/basma-genesis/)
 
 <h1 align="center">BASMA · Genesis</h1>
 
 <p align="center"><strong>What would your rhythm look like in metal?</strong></p>
+
+<p align="center">
+  <a href="https://mussab963.github.io/basma-genesis/"><strong>▶ &nbsp; Launch Live Demo</strong></a>
+</p>
 
 <p align="center">
   <a href="#the-experience">Experience</a> ·
