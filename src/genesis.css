@@ -1,0 +1,447 @@
+/* GENESIS · materials and quiet controls */
+:root {
+  --fg: #f2efea;
+  --a: #ff620d;
+  --sub: #aaa6a2;
+}
+button.primary,
+.row .primary {
+  background: linear-gradient(110deg, #ff8139, #ff620d 72%);
+  box-shadow: none;
+}
+.primary svg {
+  transition: transform 0.34s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.primary:active {
+  transform: scale(0.98);
+}
+.textBtn,
+.links button,
+.modes button,
+.recent {
+  position: relative;
+}
+.textBtn:after,
+.links button:after,
+.modes button:after,
+.recent:after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  right: 0;
+  width: 100%;
+  height: 1px;
+  background: #d77946;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.34s ease;
+}
+@media (hover: hover) {
+  .primary[data-go]:not([data-go="export"]):hover svg,
+  .primary[type="submit"]:hover svg {
+    transform: translateX(-4px);
+  }
+  .textBtn:hover:after,
+  .links button:hover:after,
+  .modes button:hover:after,
+  .recent:hover:after {
+    transform: scaleX(1);
+  }
+}
+.revealWord {
+  display: inline-block;
+}
+.progressIndex {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 12px "Space Mono";
+  letter-spacing: 1px;
+  color: #f1f0ed;
+}
+.progressIndex span span {
+  color: #89837f;
+}
+.meter {
+  overflow: visible;
+  width: 46px;
+  height: 51px;
+  fill: none;
+  stroke: #645c56;
+  stroke-width: 1.72;
+  stroke-linecap: round;
+}
+.meter .written {
+  stroke: var(--a);
+  stroke-dasharray: 1;
+  animation: drawInk 0.56s ease both;
+}
+.meter .current {
+  stroke: #ffd8b7;
+}
+@keyframes drawInk {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.opt {
+  position: relative;
+}
+.opt.active {
+  border-color: #ff73263a;
+}
+.opt .optFrame {
+  position: absolute;
+  inset: 0;
+  width: calc(100% - 2px) !important;
+  height: calc(100% - 2px);
+  stroke: var(--a);
+  fill: none;
+  overflow: visible;
+  stroke-width: 1.2;
+  stroke-dasharray: 1;
+  animation: drawInk 0.45s ease;
+  pointer-events: none;
+}
+.opt.active svg:not(.optFrame) path {
+  stroke-dasharray: 36;
+  animation: tickStroke 0.44s ease both;
+}
+@keyframes tickStroke {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+#eclipse {
+  position: fixed;
+  inset: 0;
+  background: #040404;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 5;
+}
+body.enter #copy > *:not(.progress) {
+  animation: exitCopy 0.48s ease both;
+}
+body.enter .progress strong,
+body.enter .progressIndex span {
+  opacity: 0;
+  transition: opacity 0.42s;
+}
+body.enter #stage {
+  pointer-events: none;
+}
+body.enter #under {
+  opacity: 0;
+  transition: opacity 0.46s;
+}
+body.enter[data-step="7"] #draw {
+  animation: drawIn 0.86s cubic-bezier(0.4, 0, 0.4, 1) both;
+}
+body.enter[data-step="7"] #under {
+  opacity: 1;
+}
+@keyframes drawIn {
+  to {
+    transform: scale(0.07) rotate(90deg);
+    opacity: 0;
+  }
+}
+@keyframes exitCopy {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.intro #stage {
+  animation: arrive 7s cubic-bezier(0.28, 0.42, 0.22, 1) both;
+}
+.intro #film:before {
+  display: none;
+}
+#film .caption {
+  max-width: 90vw;
+  text-align: center;
+  animation: rise 0.51s both;
+}
+.forge #film .caption {
+  font-size: clamp(20px, 2.4vw, 36px);
+  bottom: 11%;
+  text-wrap: balance;
+}
+#film .revealText {
+  pointer-events: none;
+}
+.intro #film .revealText {
+  font-size: clamp(82px, 12vw, 172px);
+  text-shadow:
+    0 4px 32px #000,
+    0 0 60px #000;
+}
+.intro #film .revealText:not(:empty) {
+  animation: wordmark 1.14s both;
+}
+@keyframes wordmark {
+  0% {
+    clip-path: inset(0 0 0 100%);
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  35%,
+  78% {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+.watching #view,
+.watching #stage {
+  max-height: none !important;
+  height: 100dvh !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+.gallery.watching #film {
+  display: none;
+}
+.gallery.watching #world {
+  touch-action: none;
+}
+.gallery.watching #message {
+  opacity: 0;
+}
+.gallery.watching #message.on {
+  animation: galleryHint 2.5s both;
+}
+@keyframes galleryHint {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+}
+.tools {
+  transition: opacity 0.48s ease;
+}
+.toolsIdle .tools:not(:hover):not(:focus-within) {
+  opacity: 0;
+}
+body[data-step="7"] #world {
+  opacity: 0.38;
+}
+[data-page="studio"] .dedication {
+  display: block;
+  font-size: 0.44em;
+  line-height: 1.55;
+  font-weight: 500;
+  color: #dbd4ce;
+  overflow-wrap: anywhere;
+}
+.modes {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  color: #dad1cb;
+  font-size: 15px;
+}
+.modes button {
+  gap: 7px;
+}
+.modes button:last-child,
+.recent {
+  color: #ff9a60;
+}
+.modes svg {
+  width: 17px;
+}
+.story .catalog {
+  font: 400 10.5px/1.6 "Space Mono";
+  letter-spacing: 0.075em;
+  color: #ff9f6b;
+  display: block;
+  margin-bottom: 5px;
+}
+[data-page="studio"] #copy {
+  gap: 11px;
+}
+.timeline {
+  width: 100%;
+  border-top: 1px solid #fff2;
+  padding-top: 18px;
+}
+.timeTop,
+.track div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.timeTop span,
+.track button {
+  font: 13px "Space Mono";
+  direction: ltr;
+}
+.timeTop span {
+  color: var(--a);
+}
+.track {
+  margin: 14px 0;
+}
+.track input {
+  display: block;
+  width: 100%;
+  padding: 0;
+  cursor: ew-resize;
+}
+.track button {
+  width: 9%;
+  color: #98928e;
+}
+.track button.on {
+  color: #ff8243;
+}
+.timeline p {
+  min-height: 5.7em;
+}
+#pointer,
+#pointerRing {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 25;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pointerOn:not(:has(dialog[open])),
+  .pointerOn:not(:has(dialog[open])) * {
+    cursor: none !important;
+  }
+  .pointerOn #pointer,
+  .pointerOn #pointerRing {
+    display: block;
+  }
+  #pointer:before,
+  #pointerRing:before {
+    content: "";
+    display: block;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    left: 0;
+    top: 0;
+    border-radius: 50%;
+  }
+  #pointer:before {
+    background: #fff7ee;
+    width: 5px;
+    height: 5px;
+    box-shadow: 0 0 1px #18140e;
+  }
+  #pointerRing:before {
+    width: 29px;
+    height: 29px;
+    border: 1px solid #e7d1b484;
+    transition:
+      width 0.22s,
+      height 0.22s,
+      opacity 0.18s;
+  }
+  #pointerRing[data-mode="spin"]:before {
+    width: 42px;
+    height: 42px;
+    border-color: #fff8;
+  }
+  #pointerRing[data-mode="pen"]:before {
+    width: 9px;
+    height: 9px;
+    box-shadow: 0 0 9px var(--a);
+    background: var(--a);
+  }
+  #pointerRing[data-mode="link"]:before,
+  #pointerRing.press:before {
+    opacity: 0.48;
+    width: 16px;
+    height: 16px;
+  }
+  #pointerRing svg {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    display: none;
+    color: #fff;
+  }
+  #pointerRing[data-mode="spin"]:not(.press) svg {
+    display: block;
+  }
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+@media (max-width: 850px) {
+  .modes {
+    justify-content: center;
+    gap: 11px;
+    row-gap: 0;
+    font-size: 14px;
+  }
+  .modes button {
+    gap: 4px;
+  }
+  .meter {
+    width: 34px;
+    height: 36px;
+  }
+  .timeline p {
+    text-align: right;
+  }
+  .modes svg {
+    width: 16px;
+  }
+  .progressIndex {
+    gap: 9px;
+  }
+  [data-page="studio"] #copy {
+    gap: 9px;
+  }
+  .story .catalog {
+    font-size: 10px;
+  }
+  .intro #film .caption {
+    font-size: 11px;
+  }
+}
+@media (max-width: 390px) {
+  .modes button svg {
+    display: none;
+  }
+  .modes {
+    gap: 13px;
+  }
+  .track button {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tools {
+    opacity: 1 !important;
+  }
+}
